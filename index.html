@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hizmet PLUS - Yönetici Link Üretim Paneli</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 1.5rem 0;
+      border-bottom: 4px solid #1e3a8a;
+    }
+    .main-card {
+      background: #ffffff;
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+    .btn-hizmet-primary {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      font-weight: 550;
+      transition: all 0.2s ease;
+    }
+    .btn-hizmet-primary:hover {
+      background-color: #1e293b;
+    }
+    footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+      margin-top: auto;
+      text-align: center;
+    }
+    .table-links tbody tr:hover {
+      background-color: #f8fafc;
+    }
+    .form-group-title {
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST HEADER (HİZMET PLUS KURUMSAL KİMLİK) -->
+  <header class="brand-header text-center">
+    <div class="container">
+      <h1 class="fw-bold m-0" style="font-size: 2rem; letter-spacing: 1px;">HİZMET PLUS</h1>
+      <p class="m-0 text-blue-300 opacity-90 small mt-1">Profesyonel Apartman ve Site Yönetimi</p>
+    </div>
+  </header>
+
+  <div class="container my-5 flex-grow-1">
+    <div class="row justify-content-center">
+      <div class="col-xl-9 col-lg-11">
+        
+        <!-- YÖNETİCİ PANEL KARTI -->
+        <div class="card main-card p-4 p-md-5">
+          <div class="d-flex align-items-center gap-3 mb-4 border-bottom pb-3">
+            <i class="bi bi-gear-wide-connected text-primary animate-spin" style="font-size: 2rem;"></i>
+            <div>
+              <h2 class="fw-bold m-0 h4">Anket Link Üretim Paneli</h2>
+              <p class="text-muted m-0 small">Kat malikleri için parametrik oylama linkleri hazırlama sihirbazı</p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- GİRDİ PANELİ -->
+            <div class="col-md-5 border-end pe-md-4">
+              <h5 class="fw-bold mb-3 text-dark"><i class="bi bi-pencil-square me-2"></i>Anket Detayları</h5>
+              
+              <!-- ANKET BAŞLIGI -->
+              <div class="mb-3">
+                <label for="inpBaslik" class="form-label form-group-title">Anket Başlığı <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="inpBaslik" value="Dış Cephe Boyama" placeholder="Örn: Dis Cephe Boyama">
+              </div>
+
+              <!-- ANKET SORUSU -->
+              <div class="mb-3">
+                <label for="inpSoru" class="form-label form-group-title">Anket Sorusu <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="inpSoru" rows="3" placeholder="Örn: Ortak alan boyanmasını onaylıyor musunuz?">Ortak kullanım alanlarının modern lacivert-gri tonlarında boyanmasını onaylıyor musunuz?</textarea>
+              </div>
+
+              <!-- GITHUB PAGES ADRESİ -->
+              <div class="mb-3">
+                <label for="inpBaseUrl" class="form-label form-group-title">GitHub Pages Linki (Dizin) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="inpBaseUrl" value="https://kullaniciadi.github.io/anket" placeholder="https://kullanici.github.io/depo">
+                <div class="form-text" style="font-size: 0.75rem;">Sonunda index.html olmadan klasör ismini yazın.</div>
+              </div>
+
+              <!-- TÜRKÇE KARAKTER AYARI -->
+              <div class="form-check form-switch mb-4">
+                <input class="form-check-input" type="checkbox" role="switch" id="chkCleanChars" checked>
+                <label class="form-check-input-label text-muted small fw-medium text-dark" for="chkCleanChars">Linklerde Türkçe karakterleri temizle (Örn: ş -> s, ı -> i)</label>
+              </div>
+
+              <!-- DAİRE LİSTESİ -->
+              <div class="mb-4">
+                <label for="inpDaireler" class="form-label form-group-title">Daireler / Alıcılar <span class="text-danger">*</span></label>
+                <textarea class="form-control font-mono" id="inpDaireler" rows="8" placeholder="Her satıra bir daire yazınız. Örn:&#10;A_Blok_Daire_1&#10;A_Blok_Daire_2">A_Blok_Daire_1
+A_Blok_Daire_2
+A_Blok_Daire_3
+B_Blok_Daire_4
+B_Blok_Daire_5</textarea>
+                <div class="form-text" style="font-size: 0.75rem;">Boşluklar otomatik olarak alt tireye (_) dönüştürülecektir.</div>
+              </div>
+
+              <div class="d-grid shadow-sm">
+                <button type="button" class="btn btn-hizmet-primary py-3" onclick="olusturLinkleri()">
+                  <i class="bi bi-magic me-2"></i> Linkleri Oluştur
+                </button>
+              </div>
+            </div>
+
+            <!-- ÇIKTI PANELİ -->
+            <div class="col-md-7 ps-md-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-bold m-0 text-dark"><i class="bi bi-list-task me-2"></i>Oluşturulan Linkler</h5>
+                <button type="button" class="btn btn-sm btn-outline-success d-flex align-items-center gap-1" onclick="disaAktarCSV()">
+                  <i class="bi bi-download"></i> Excel/CSV Aktar
+                </button>
+              </div>
+
+              <!-- ARAMA FİLTRESİ -->
+              <div class="mb-3">
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                  <input type="text" class="form-control" id="inpArama" placeholder="Daire numarasında ara..." oninput="filtreleLinkTablosu()">
+                </div>
+              </div>
+
+              <div class="border rounded-3 bg-light overflow-hidden" style="max-height: 480px; overflow-y: auto;">
+                <table class="table table-links m-0 align-middle">
+                  <thead class="table-dark" style="position: sticky; top: 0; z-index: 1;">
+                    <tr>
+                      <th scope="col" style="font-size: 0.85rem; width: 35%;">Alıcı/Daire</th>
+                      <th scope="col" style="font-size: 0.85rem; width: 65%;">Oylama Adresi & İşlemler</th>
+                    </tr>
+                  </thead>
+                  <tbody id="linkTabloGövde">
+                    <tr>
+                      <td colspan="2" class="text-center py-5 text-muted">
+                        <i class="bi bi-arrow-left-square display-6 block mb-2"></i>
+                        <p class="m-0">Sol kısımdaki bilgileri girerek "Linkleri Oluştur" butonuna basınız.</p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="copyToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-clipboard-check-fill text-success animate-bounce"></i> Pano kopyalama işlemi başarılı!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container py-2">
+      <p class="mb-1">Resmi Web Sitesi: <a href="https://www.hizmetonline.store" target="_blank" class="text-white text-decoration-none fw-medium">www.hizmetonline.store</a></p>
+      <p class="m-0 text-muted" style="font-size: 0.8rem;">Yönetim Hattı: 0543 436 67 42</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    var globalLinkListesi = [];
+
+    // Metindeki boşlukları alt tireye ve isteğe bağlı olarak Türkçe karakterleri İngilizce eşlerine dönüştüren fonksiyon
+    function temizleKarakter(metin, charClean) {
+      if (!metin) return '';
+      let result = metin.trim();
+      
+      if (charClean) {
+        const trMap = {
+          'ç': 'c', 'Ç': 'C', 'ğ': 'g', 'Ğ': 'G', 'ı': 'i', 'İ': 'I',
+          'ö': 'o', 'Ö': 'O', 'ş': 's', 'Ş': 'S', 'ü': 'u', 'Ü': 'U'
+        };
+        result = result.split('').map(c => trMap[c] || c).join('');
+      }
+      
+      return result.replace(/\s+/g, '_');
+    }
+
+    // Linkleri Üret
+    function olusturLinkleri() {
+      const baslik = document.getElementById('inpBaslik').value.trim();
+      const soru = document.getElementById('inpSoru').value.trim();
+      let baseUrl = document.getElementById('inpBaseUrl').value.trim();
+      const daireGirdisi = document.getElementById('inpDaireler').value;
+      const cleanChars = document.getElementById('chkCleanChars').checked;
+
+      if (!baslik || !soru || !baseUrl || !daireGirdisi.trim()) {
+        alert("Lütfen bütün yıldızlı alanları doldurunuz!");
+        return;
+      }
+
+      // Base URL sonunda "/" var ise temizleme
+      if (baseUrl.endsWith('/')) {
+        baseUrl = baseUrl.slice(0, -1);
+      }
+
+      const daireler = daireGirdisi.split('\n').map(d => d.trim()).filter(d => d.length > 0);
+      const outputGovde = document.getElementById('linkTabloGövde');
+      outputGovde.innerHTML = '';
+      globalLinkListesi = [];
+
+      const fBaslik = temizleKarakter(baslik, cleanChars);
+      const fSoru = temizleKarakter(soru, cleanChars);
+
+      daireler.forEach((daire, idx) => {
+        const fDaire = temizleKarakter(daire, cleanChars);
+        const url = baseUrl + '/index.html?daire=' + fDaire + '&baslik=' + fBaslik + '&soru=' + fSoru;
+        
+        globalLinkListesi.push({ daire: daire, url: url });
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="fw-bold text-slate-800 small">${daire}</div>
+            <div class="text-muted" style="font-size: 0.7rem;">Parametre: ${fDaire}</div>
+          </td>
+          <td>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control text-muted" style="font-size: 0.75rem;" value="${url}" readonly id="txtLink_${idx}">
+              <button class="btn btn-outline-secondary" type="button" onclick="kopyalaPano('${url}', ${idx})">
+                <i class="bi bi-clipboard" id="ico_${idx}"></i> Kopyala
+              </button>
+              <a href="${url}" target="_blank" class="btn btn-outline-primary d-flex align-items-center">
+                <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            </div>
+          </td>
+        `;
+        outputGovde.appendChild(tr);
+      });
+    }
+
+    // Panoya Kopyalama Fonksiyonu
+    function kopyalaPano(text, idx) {
+      navigator.clipboard.writeText(text).then(() => {
+        // İkon durum güncelleme
+        const ico = document.getElementById('ico_' + idx);
+        if (ico) {
+          ico.className = 'bi bi-clipboard-check text-success';
+          setTimeout(() => {
+            ico.className = 'bi bi-clipboard';
+          }, 2000);
+        }
+
+        // Başarılı toast bildirimi
+        const toastEl = document.getElementById('copyToast');
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+      });
+    }
+
+    // Arama filtreleme
+    function filtreleLinkTablosu() {
+      const aramaQuery = document.getElementById('inpArama').value.toLowerCase();
+      const outputGovde = document.getElementById('linkTabloGövde');
+      outputGovde.innerHTML = '';
+
+      const filtrelenmis = globalLinkListesi.filter(item => item.daire.toLowerCase().includes(aramaQuery));
+
+      if (filtrelenmis.length === 0) {
+        outputGovde.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-muted">Arama sonucuna uyan daire bulunamadı.</td></tr>';
+        return;
+      }
+
+      filtrelenmis.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="fw-bold text-slate-800 small">${item.daire}</div>
+          </td>
+          <td>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control text-muted" style="font-size: 0.75rem;" value="${item.url}" readonly>
+              <button class="btn btn-outline-secondary" type="button" onclick="kopyalaPano('${item.url}', 'f_${idx}')">
+                <i class="bi bi-clipboard" id="ico_f_${idx}"></i> Kopyala
+              </button>
+            </div>
+          </td>
+        `;
+        outputGovde.appendChild(tr);
+      });
+    }
+
+    // Excel CSV Aktarma
+    function disaAktarCSV() {
+      if (globalLinkListesi.length === 0) {
+        alert("Önce link üretmelisiniz!");
+        return;
+      }
+
+      let csvContent = "data:text/csv;charset=utf-8,Daire Bilgisi;Oylama Adresi\n";
+      globalLinkListesi.forEach(item => {
+        csvContent += '"' + item.daire.replace(/"/g, '""') + '";"' + item.url + '"\n';
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "hizmet_plus_anket_linkleri.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
